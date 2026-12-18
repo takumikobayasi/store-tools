@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f6fa">
+  <title>レジ引継ぎ点検表｜金額確認用</title>
+  <style>
+    :root{color-scheme:light;--ink:#17283c;--muted:#66768a;--line:#dce4ed;--paper:#fff;--bg:#f3f6fa;--blue:#245bd4;--blue-soft:#edf3ff;--green:#147a54;--red:#b6443d;--shadow:0 10px 32px rgba(24,47,78,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Meiryo,"Yu Gothic UI",sans-serif;font-size:15px;line-height:1.55}button,input{font:inherit}button{cursor:pointer}.wrap{max-width:880px;margin:0 auto;padding:25px 16px 60px}.top{margin-bottom:18px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.1em}.top h1{font-size:clamp(24px,5vw,34px);margin:5px 0}.sub{margin:0;color:var(--muted)}.badge{display:inline-block;margin-top:12px;padding:6px 10px;background:#e9f6ef;color:#21694a;border-radius:999px;font-size:12px;font-weight:750}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:17px 20px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:18px;margin:0}.panel-head p{font-size:13px;color:var(--muted);margin:3px 0 0}.body{padding:17px 20px 21px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}.money-table{width:100%;border-collapse:collapse;min-width:500px}.money-table th,.money-table td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:left}.money-table thead th{background:#f6f8fb;color:#526276;font-size:12px;font-weight:750}.money-table tr:last-child td{border-bottom:0}.money-table .group td{background:#f8faff;color:#485b72;font-weight:800;font-size:12px;letter-spacing:.04em;padding-top:7px;padding-bottom:7px}.denom{font-weight:800;white-space:nowrap}.qty{width:104px;min-height:40px;border:1px solid #cbd6e3;border-radius:8px;padding:6px 9px;text-align:right;font-variant-numeric:tabular-nums;outline:none}.qty:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,91,212,.12)}.unit{font-size:12px;color:var(--muted);white-space:nowrap}.quantity-cell,.coin-field{display:flex;align-items:center;gap:7px}.coin-inputs{display:flex;gap:12px;flex-wrap:wrap}.coin-field .qty{width:82px}.row-total{text-align:right!important;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}.step-control{display:flex;align-items:center;justify-content:space-between;margin:10px 0 0;gap:12px}.hint{font-size:12px;color:var(--muted)}.btn{border:1px solid #c7d2df;background:#fff;color:#34475e;border-radius:9px;padding:10px 17px;font-weight:800}.btn:hover{background:#f7f9fc}.step-control .btn{background:#f7f9fc}.sum-card{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--blue-soft);border:1px solid #cbd9fb;border-radius:13px;padding:17px 19px;margin-top:17px}.sum-label{font-size:13px;font-weight:800;color:#425a82}.sum-total{font-size:clamp(30px,7vw,42px);line-height:1.15;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:#173c91}.sum-side{text-align:right}.status{font-size:13px;font-weight:800;color:var(--green)}.status.off{color:var(--red)}.difference{font-size:12px;color:var(--muted);margin-top:3px}.actions{display:flex;justify-content:flex-end;margin-top:13px}.footnote{font-size:12px;color:var(--muted);margin:12px 2px 0}.step-control.is-floating .btn{box-shadow:0 8px 24px rgba(24,47,78,.2)}
+    @media(max-width:900px){.step-control.is-floating .btn{position:fixed;right:18px;bottom:calc(16px + env(safe-area-inset-bottom, 0px));z-index:30;border-radius:999px;background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 24px rgba(24,47,78,.28)}}
+    @media(max-width:600px){.wrap{padding:20px 11px 45px}.panel-head,.body{padding-left:13px;padding-right:13px}.sum-card{align-items:flex-start;flex-direction:column;gap:8px}.sum-side{text-align:left}.actions .btn{width:100%}}
+  
+    .wrap{max-width:520px;padding:8px 8px 12px}.top{margin-bottom:6px}.eyebrow,.sub,.badge,.panel-head,.footnote,.hint{display:none}.top h1{font-size:19px;margin:0}.panel{border-radius:10px;box-shadow:none}.body{padding:5px}.table-wrap{overflow:visible;border-radius:7px}.money-table{min-width:0;table-layout:fixed}.money-table th,.money-table td{padding:2px 3px}.money-table th:first-child{width:22%}.money-table th:last-child{width:25%}.money-table .group{display:none}.money-table thead th{font-size:10px}.denom,.row-total{font-size:12px}.qty,.coin-field .qty{width:100%;min-width:0;min-height:32px;height:32px;padding:2px 3px;font-size:16px;text-align:center}.qty::-webkit-inner-spin-button,.qty::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.qty{appearance:textfield;-moz-appearance:textfield}.quantity-cell{gap:3px}.quantity-cell .qty{max-width:65px}.coin-inputs{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);gap:3px;align-items:end}.coin-field{display:flex;flex-direction:column;gap:0;min-width:0}.coin-field .unit{font-size:10px;line-height:12px}.coin-field .unit:last-child{display:none}.roll-step{display:grid;grid-template-columns:30px minmax(24px,1fr) 30px;gap:2px;width:100%;align-items:center}.roll-step button{height:32px;padding:0;border:1px solid #cbd6e3;border-radius:6px;background:#edf3ff;color:#245bd4;font-size:20px;font-weight:700;touch-action:manipulation}.sum-card{margin-top:5px;padding:6px 8px;flex-direction:row;align-items:center;gap:5px}.sum-total{font-size:25px}.sum-label,.status{font-size:11px}.sum-side{text-align:right}.difference{display:none}.step-control{margin:5px 0 0;justify-content:flex-end}.btn{padding:5px 10px;font-size:12px}.actions{margin-top:5px}.actions .btn{width:auto}.step-control.is-floating .btn{position:static;box-shadow:none;border-radius:7px;color:var(--ink);background:#fff;border-color:var(--line)}.controls{display:flex;justify-content:space-between;align-items:center;gap:6px}.controls .actions,.controls .step-control{margin:5px 0 0}.sum-card{position:sticky;top:0;z-index:2}
+    </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="eyebrow">CASH TOTAL CHECK</div>
+      <h1>レジ引継ぎ 金額確認</h1>
+      <p class="sub">紙に記入した枚数を入力して、在高合計が10万円か確認します。</p>
+      <span class="badge">入力内容は保存されません</span>
+    </header>
+    <section class="panel" aria-labelledby="entry-title">
+      <div class="panel-head"><h2 id="entry-title">金種入力</h2><p>未入力欄は0として計算します。棒金は各50枚です。</p></div>
+      <div class="body">
+        <div class="table-wrap"><table class="money-table" aria-label="金種別枚数入力">
+          <thead><tr><th>金種</th><th>枚数 / 棒金・バラ</th><th style="text-align:right">小計</th></tr></thead>
+          <tbody id="money-rows"></tbody>
+        </table></div>
+        <div class="step-control" id="step-control"><span class="hint">「次へ」で次の入力欄へ</span><button class="btn" id="next-input" type="button">次へ →</button></div>
+        <div class="sum-card" id="total-card" tabindex="-1" aria-live="polite"><div><div class="sum-label">在高合計</div><div class="sum-total" id="grand-total">¥0</div></div><div class="sum-side"><div class="status off" id="total-status">10万円まであと ¥100,000</div><div class="difference" id="difference">目安：¥100,000</div></div></div>
+        <div class="actions"><button class="btn" id="reset-button" type="button">入力をリセット</button></div>
+        <p class="footnote">計算専用です。登録履歴や入力した枚数はこの端末にも保存しません。</p>
+      </div>
+    </section>
+  </main>
+<script>
+(() => {
+  const TARGET = 100000;
+  const banknotes = [10000, 5000, 2000, 1000];
+  const coins = [500, 100, 50, 10, 5, 1];
+  const yen = n => '¥' + Number(n || 0).toLocaleString('ja-JP');
+  const integer = el => Math.max(0, Number.parseInt(el.value, 10) || 0);
+  const rows = document.getElementById('money-rows');
+  const inputs = () => [...rows.querySelectorAll('.qty')];
+
+  function makeRow(denom, kind) {
+    const tr = document.createElement('tr');
+    tr.dataset.denom = denom;
+    tr.dataset.kind = kind;
+    if (kind === 'bill') {
+      tr.innerHTML = `<td class="denom">${denom.toLocaleString('ja-JP')}円</td><td><div class="quantity-cell"><input class="qty" type="number" min="0" step="1" value="" inputmode="numeric" enterkeyhint="next" autocomplete="off" aria-label="${denom.toLocaleString('ja-JP')}円札の枚数"><span class="unit">枚</span></div></td><td class="row-total">¥0</td>`;
+    } else if (kind === 'loose-only') {
+      tr.innerHTML = `<td class="denom">${denom}円</td><td><div class="quantity-cell"><span class="unit">バラ</span><input class="qty" type="number" min="0" step="1" value="" inputmode="numeric" enterkeyhint="next" autocomplete="off" aria-label="500円玉のバラ枚数"><span class="unit">枚</span></div></td><td class="row-total">¥0</td>`;
+    } else {
+      tr.innerHTML = `<td class="denom">${denom}円</td><td><div class="coin-inputs"><label class="coin-field"><span class="unit">棒金</span><input class="qty" type="number" min="0" step="1" value="" inputmode="numeric" enterkeyhint="next" autocomplete="off" aria-label="${denom}円玉の棒金本数" data-subtype="roll"><span class="unit">本</span></label><label class="coin-field"><span class="unit">バラ</span><input class="qty" type="number" min="0" step="1" value="" inputmode="numeric" enterkeyhint="next" autocomplete="off" aria-label="${denom}円玉のバラ枚数" data-subtype="loose"><span class="unit">枚</span></label></div></td><td class="row-total">¥0</td>`;
+    }
+    if (kind === 'bill') tr.querySelector('.qty').dataset.subtype = 'bill';
+    if (kind === 'loose-only') tr.querySelector('.qty').dataset.subtype = 'loose-only';
+    return tr;
+  }
+  function buildRows() {
+    const bills = document.createElement('tr'); bills.className = 'group'; bills.innerHTML = '<td colspan="3">紙幣</td>'; rows.append(bills);
+    banknotes.forEach(d => rows.append(makeRow(d, 'bill')));
+    const coinGroup = document.createElement('tr'); coinGroup.className = 'group'; coinGroup.innerHTML = '<td colspan="3">硬貨（500円はバラのみ／100円〜1円は棒金＋バラ）</td>'; rows.append(coinGroup);
+    coins.forEach(d => rows.append(makeRow(d, d === 500 ? 'loose-only' : 'coin')));
+  }
+  function calculate() {
+    let total = 0;
+    [...rows.querySelectorAll('tr[data-denom]')].forEach(row => {
+      const denom = Number(row.dataset.denom);
+      let amount = 0;
+      if (row.dataset.kind === 'bill' || row.dataset.kind === 'loose-only') {
+        amount = denom * integer(row.querySelector('.qty'));
+      } else {
+        amount = denom * (integer(row.querySelector('[data-subtype="roll"]')) * 50 + integer(row.querySelector('[data-subtype="loose"]')));
+      }
+      row.querySelector('.row-total').textContent = yen(amount);
+      total += amount;
+    });
+    const difference = total - TARGET;
+    document.getElementById('grand-total').textContent = yen(total);
+    const status = document.getElementById('total-status');
+    const diff = document.getElementById('difference');
+    status.classList.toggle('off', difference !== 0);
+    if (difference === 0) { status.textContent = '10万円に一致しています'; diff.textContent = '目安どおり'; }
+    else if (difference < 0) { status.textContent = '10万円まであと ' + yen(-difference); diff.textContent = '目安との差：−' + yen(-difference); }
+    else { status.textContent = '10万円より ' + yen(difference) + ' 多い'; diff.textContent = '目安との差：＋' + yen(difference); }
+  }
+  buildRows();
+  rows.querySelectorAll('[data-subtype="roll"]').forEach(input => {
+    const wrapper=document.createElement('div'); wrapper.className='roll-step';
+    input.before(wrapper); wrapper.append(input);
+    for(const delta of [-1,1]){
+      const button=document.createElement('button'); button.type='button'; button.textContent=delta<0?'−':'＋';
+      button.setAttribute('aria-label',input.getAttribute('aria-label')+(delta<0?'を1本減らす':'を1本増やす'));
+      button.addEventListener('pointerdown',e=>e.preventDefault());
+      button.addEventListener('click',()=>{const n=Math.max(0,integer(input)+delta);input.value=n?String(n):'';calculate();});
+      if(delta<0)wrapper.prepend(button);else wrapper.append(button);
+    }
+  });
+  const body=document.querySelector('.body');
+  body.prepend(document.getElementById('total-card'));
+  const controls=document.createElement('div');controls.className='controls';body.append(controls);
+  controls.append(document.getElementById('step-control'),document.querySelector('.actions'));
+
+  const stepControl = document.getElementById('step-control');
+  const nextButton = document.getElementById('next-input');
+  const totalCard = document.getElementById('total-card');
+  let activeIndex = -1;
+  function moveNext() {
+    const fields = inputs();
+    if (activeIndex < 0) {
+      activeIndex = 0;
+      nextButton.textContent = '次へ →';
+      
+      fields[0]?.focus({preventScroll:true});
+      return;
+    }
+    if (activeIndex >= fields.length) { activeIndex=0; nextButton.textContent='次へ →'; fields[0]?.focus(); return; }
+    if (activeIndex < fields.length - 1) {
+      activeIndex++;
+      nextButton.textContent = '次へ →';
+      
+      fields[activeIndex].focus({preventScroll:true});
+    } else if (document.activeElement !== totalCard) {
+      activeIndex = fields.length;
+      nextButton.textContent = '入力に戻る';
+      
+      totalCard.focus({preventScroll:true});
+    } else {
+      activeIndex = -1;
+      nextButton.textContent = '次へ →';
+      
+      fields[0]?.focus({preventScroll:true});
+    }
+  }
+  inputs().forEach((input, index) => {
+    input.addEventListener('focus', () => { activeIndex = index; nextButton.textContent = '次へ →'; });
+    input.addEventListener('input', calculate);
+    input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); moveNext(); } });
+  });
+  nextButton.addEventListener('click', moveNext);
+  document.getElementById('reset-button').addEventListener('click', () => {
+    inputs().forEach(input => input.value = '');
+    activeIndex = -1;
+    nextButton.textContent = '次へ →';
+    calculate();
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => stepControl.classList.toggle('is-floating', entries[0].isIntersecting), {threshold:0});
+    observer.observe(document.querySelector('[aria-labelledby="entry-title"]'));
+  }
+  calculate();
+})();
+</script>
+</body>
+</html>
